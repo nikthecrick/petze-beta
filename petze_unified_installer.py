@@ -16,25 +16,31 @@ BLUE, GREEN, YELLOW, RED, RESET = '\033[94m', '\033[92m', '\033[93m', '\033[91m'
 
 # --- 0. PRE-FLIGHT CHECK ---
 def preflight_check():
-    import shutil, urllib.request, subprocess
+    import sys, shutil, urllib.request, subprocess
 
     print(f"\n{BLUE}(‾_‾)  Pre-flight Check{RESET}\n")
 
     all_ok = True
 
     # ── Internet connectivity ─────────────────────────────────────────────────
+    _internet_ok = False
     try:
-        urllib.request.urlopen("https://api.petze.xyz", timeout=5)
-        print(f"  {GREEN}✔{RESET} Internet connection")
+        urllib.request.urlopen("https://4w7pzc9yc1.execute-api.us-west-2.amazonaws.com/prod/v1/check", timeout=5)
+        _internet_ok = True
+        print(f"  {GREEN}✔{RESET} Internet connection + Petze API reachable")
     except Exception:
         try:
-            urllib.request.urlopen("https://1.1.1.1", timeout=5)
-            print(f"  {GREEN}✔{RESET} Internet connection (API unreachable — check status.petze.xyz)")
+            urllib.request.urlopen("https://google.com", timeout=5)
+            _internet_ok = True
+            print(f"  {GREEN}✔{RESET} Internet connection (Petze API will be verified on first use)")
         except Exception:
-            print(f"  {RED}✖ No internet connection{RESET}")
-            print(f"\n  {YELLOW}Petze requires internet access to validate your API key")
-            print(f"  and reach the Petze-S cloud model. Please connect and retry.{RESET}\n")
-            sys.exit(1)
+            pass
+
+    if not _internet_ok:
+        print(f"  {RED}✖ No internet connection{RESET}")
+        print(f"\n  {YELLOW}Petze requires internet access to validate your API key")
+        print(f"  and reach the Petze-S cloud model. Please connect and retry.{RESET}\n")
+        sys.exit(1)
 
     # ── Node.js + npx ────────────────────────────────────────────────────────
     node = shutil.which("node")
