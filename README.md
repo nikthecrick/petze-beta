@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="https://raw.githubusercontent.com/nikthecrick/petze-beta/main/petze_logo3.png" width="300" alt="Petze Guard">
+</p>
+
 # (‾_‾) Petze Guard: Zero-Trust AI Firewall
 
 Welcome to the Petze Beta! 
